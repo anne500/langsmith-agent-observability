@@ -23,9 +23,16 @@
   4 matching checksums, expected attempt sequences and consistent parent links.
   Original ZIP retained separately; not authorized for GitHub publication.
 - No remaining experiments or exports for this checkpoint.
+- 2026-12-01: Final Report note saved under "Evidence availability for the Final
+  Report" in the verification report. Original raw ZIP stays private because of
+  local paths and trace metadata. GitHub has screenshots, validation results,
+  exporter, and checksum. Advisor/reviewer sharing can be arranged when needed.
+  A future public sanitized copy must have a redaction record and new checksum.
 
 ## NEVER REDO
 
 - Do not label CLI continuation as automatic retry or build repair.
 - Do not claim the new retry extension is cloud-verified from old screenshots.
 - Keep API keys out of code, screenshots, terminal transcripts, and Git.
+- Do not publish the original raw trace ZIP or describe it as publicly available.
+- Preserve the original archive unchanged; public sanitization is a separate copy.
