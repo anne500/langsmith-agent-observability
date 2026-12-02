@@ -35,6 +35,9 @@ The baseline follows Darsh Shah’s [How to Trace and Monitor AI Agents with Lan
 | 🧩 Implemented extension | ⏱️ 2. Latency comparison | Measures total latency and first model call time to first token. | [Six recorded traces](#latency-results) |
 | 🧩 Implemented extension | 🧪 3. Controlled tool failure | Raises a controlled error and returns the CLI to the prompt. | Tool and top-level trace showed the error. A subsequent Paris prompt succeeded. |
 | 🧩 Implemented extension | 🔎 4. CI diagnosis with and without evidence | Repeats the same MAPLE-207 question with the synthetic log available and withheld. | [Paired trace outcomes](#ci-evidence) |
+| 🧩 Implemented extension | 🔁 5. Bounded automatic retry | Retries only a temporary synthetic lookup error, with three attempts maximum per tool invocation. | Offline tests; new live retry traces pending. [Run guide](docs/AUTOMATIC_RETRY.md) |
+
+See the [December 1 live ingestion recheck](docs/LIVE_RECHECK_20261201.md) for new success, failure, and continuation evidence.
 
 The latency comparison includes setup runs and describes these six traces. The CI comparison uses one synthetic build and one run per condition.
 
@@ -48,11 +51,12 @@ flowchart TD
     B --> F["Trace a controlled tool failure"]
     T --> C["Compare CI diagnosis conditions"]
     F --> C
+    F --> R["Retry a temporary lookup failure"]
     classDef baseline fill:#DBEAFE,stroke:#2563EB,color:#172554
     classDef analysis fill:#EDE9FE,stroke:#7C3AED,color:#3B0764
     classDef result fill:#DCFCE7,stroke:#15803D,color:#14532D
     class B baseline
-    class T,F analysis
+    class T,F,R analysis
     class C result
 ```
 
@@ -159,7 +163,7 @@ This review cross-checks the current code and repository records against the Lan
 
 **Code checks performed on December 1:** Python compilation passed. Isolated checks with dependency stubs and a simulated model verified the six-word result, both CI lookup conditions, the controlled exception followed by a successful next request, and trace configuration. These checks do not verify the installed LangChain integration, live model behavior, or cloud ingestion.
 
-**Evidence limits:** The repository retains written outcomes and aggregate latency medians, but no raw trace exports or screenshot files. Earlier screenshots and terminal output are the historical observation source; cloud availability was not rechecked. The walkthrough used 14-day Base retention, so continued availability of those November traces cannot be assumed. The six latency traces include setup runs and are descriptive, not a controlled benchmark. The CI comparison has one run per condition and does not establish general reliability. No additional model runs are required to describe these already observed results accurately.
+**Evidence limits:** The repository retains written outcomes and aggregate latency medians, but no raw trace exports or screenshot files. Earlier screenshots and terminal output are the historical observation source; cloud availability was not rechecked. The walkthrough used 14-day Base retention, so continued availability of those November traces cannot be assumed. The six latency traces include setup runs and are descriptive, not a controlled benchmark. The CI comparison has one run per condition and does not establish general reliability. No additional model runs are required to describe these already observed results accurately. A subsequent [live recheck](docs/LIVE_RECHECK_20261201.md) confirmed new cloud traces; automatic retry is tracked separately below.
 
 <a id="latency-results"></a>
 
@@ -196,3 +200,19 @@ Thanks to **Darsh Shah** for the **freeCodeCamp** tutorial that provided the loc
 
 - [freeCodeCamp tutorial by Darsh Shah](https://www.freecodecamp.org/news/how-to-trace-and-monitor-ai-agents-with-langsmith/)
 - [LangSmith tracing for LangChain agents](https://docs.langchain.com/langsmith/trace-with-langchain)
+
+## 🔁 Automatic retry extension
+
+The new `retry_ci_lookup` tool retries a read-only synthetic lookup on
+`TransientLookupError` only. It allows three attempts total (two retries), with
+0.5-second and 1.0-second waits. Each `ci_lookup_attempt` is traced separately.
+A recovered lookup returns the log; an exhausted lookup returns no evidence and
+an explicit insufficient-evidence message. The original `fail_demo` still raises
+its controlled exception.
+
+[🧪 Retry guide and expected outcomes](docs/AUTOMATIC_RETRY.md) ·
+[✅ Live tracing recheck](docs/LIVE_RECHECK_20261201.md)
+
+This extension demonstrates retrying a simulated temporary lookup failure.
+It does not repair a build, renew a certificate, or retry every agent operation.
+New live retry traces and model behavior remain pending laptop verification.
