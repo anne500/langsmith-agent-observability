@@ -8,14 +8,16 @@
 - Added bounded synthetic lookup retry, real tool integration, direct runner,
   behavioral tests, and a run guide. Six offline tests passed; both direct modes
   produced expected outcomes. See `docs/RETRY_OFFLINE_VERIFICATION.md`.
-  Live retry verification is still pending.
+  2026-12-01: Six Windows tests passed; both direct retry roots appeared in
+  LangSmith; live agent recovered in 2 attempts, exhausted in 3, and answered
+  Paris afterward. See `docs/RETRY_LIVE_VERIFICATION_20261201.md`.
 
 ## NEXT
 
-- Run the offline tests and both direct retry modes on Windows.
-- Confirm new attempt traces in LangSmith, then test the two model prompts.
-- Record observed recovery/exhaustion and model adherence before claiming the
-  automatic retry extension is live-verified.
+- Scoped retry checkpoint complete; no further model runs needed for it.
+- Use the final-report wording in `docs/RETRY_LIVE_VERIFICATION_20261201.md`.
+- Expanded cloud attempt children and agent retry traces were not separately
+  inspected; retain that distinction in future claims.
 
 ## NEVER REDO
 
