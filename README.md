@@ -142,6 +142,25 @@ Observed in LangSmith on November 12, 2026 (Pacific time).
 
 In **Local → Tracing**, open each top-level `LangGraph` run and expand the child runs. Select `word_count` to inspect the tool input and output. Select `ChatOllama` to inspect model timing. These timings represent one captured trace per path. A benchmark would require repeated runs under comparable conditions.
 
+### ✅ Observability evidence review · December 1, 2026
+
+This review cross-checks the current code and repository records against the LangSmith screenshots and terminal output captured during the November 12–13 walkthrough. It does not represent a new live LangSmith run.
+
+| Check | Recorded evidence | Conclusion and scope |
+| --- | --- | --- |
+| Direct-answer success | Paris trace: one model call, no tool calls, correct answer. | The trace identifies a successful model-only path. |
+| Tool-call success | Cedar trace: model → `word_count` → model; tool output `6`. | The trace exposes the tool arguments, result, and final answer. |
+| Controlled failure | `fail_demo` raised `DemoToolError("Simulated CI evidence lookup failure")`; error traces took 20.70 s and 7.21 s. The tool, tools node, and root run showed the error. | The trace locates the failure in the tool. This is an intentionally raised Python exception. |
+| CLI continuation after failure | The terminal printed `Controlled tool failure: Simulated CI evidence lookup failure`, returned to `You:`, and answered the following Paris question in the same process. | Recovery here means continuing to the next request. Automatic retry, repair, and completion of the failed request were not tested. |
+| CI evidence available | `lookup_ci_log` returned the expired-certificate line; the final answer identified the certificate and quoted the line. Total: 27.51 s. | One synthetic case supports the diagnosis. |
+| CI evidence withheld | The lookup returned `No CI log available for MAPLE-207.`; the final answer stated insufficient evidence. Total: 7.92 s. | Missing evidence was handled without a Python exception. Both CI conditions had successful execution status. |
+
+**Execution success and answer quality are separate checks.** A successful trace means the workflow completed without a recorded execution error. Inspecting the tool evidence and final answer establishes whether this particular diagnosis was supported.
+
+**Code checks performed on December 1:** Python compilation passed. Isolated checks with dependency stubs and a simulated model verified the six-word result, both CI lookup conditions, the controlled exception followed by a successful next request, and trace configuration. These checks do not verify the installed LangChain integration, live model behavior, or cloud ingestion.
+
+**Evidence limits:** The repository retains written outcomes and aggregate latency medians, but no raw trace exports or screenshot files. Earlier screenshots and terminal output are the historical observation source; cloud availability was not rechecked. The walkthrough used 14-day Base retention, so continued availability of those November traces cannot be assumed. The six latency traces include setup runs and are descriptive, not a controlled benchmark. The CI comparison has one run per condition and does not establish general reliability. No additional model runs are required to describe these already observed results accurately.
+
 <a id="latency-results"></a>
 
 ### 📊 Observed latency by prompt
