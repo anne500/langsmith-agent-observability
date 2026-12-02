@@ -35,7 +35,7 @@ The baseline follows Darsh Shah’s [How to Trace and Monitor AI Agents with Lan
 | 🧩 Implemented extension | ⏱️ 2. Latency comparison | Measures total latency and first model call time to first token. | [Six recorded traces](#latency-results) |
 | 🧩 Implemented extension | 🧪 3. Controlled tool failure | Raises a controlled error and returns the CLI to the prompt. | Tool and top-level trace showed the error. A subsequent Paris prompt succeeded. |
 | 🧩 Implemented extension | 🔎 4. CI diagnosis with and without evidence | Repeats the same MAPLE-207 question with the synthetic log available and withheld. | [Paired trace outcomes](#ci-evidence) |
-| 🧩 Implemented extension | 🔁 5. Bounded automatic retry | Retries only a temporary synthetic lookup error, with three attempts maximum per tool invocation. | Offline tests; new live retry traces pending. [Run guide](docs/AUTOMATIC_RETRY.md) |
+| 🧩 Implemented extension | 🔁 5. Bounded automatic retry | Retries only a temporary synthetic lookup error, with three attempts maximum per tool invocation. | 6 tests passed on Windows and Linux; direct roots ingested; live agent recovery, exhaustion, and continuation observed. [Verification](docs/RETRY_LIVE_VERIFICATION_20261201.md) |
 
 See the [December 1 live ingestion recheck](docs/LIVE_RECHECK_20261201.md) for new success, failure, and continuation evidence.
 
@@ -215,4 +215,8 @@ its controlled exception.
 
 This extension demonstrates retrying a simulated temporary lookup failure.
 It does not repair a build, renew a certificate, or retry every agent operation.
-New live retry traces and model behavior remain pending laptop verification.
+**December 1 checkpoint complete:** six behavioral tests passed on Windows and
+Linux. The live agent recovered in 2 attempts, stopped after 3 failures with
+insufficient evidence, and answered the next request. Both direct retry roots
+appeared in LangSmith. Expanded attempt children and new agent retry traces
+were not separately inspected. [Observed results and final-report wording](docs/RETRY_LIVE_VERIFICATION_20261201.md).
