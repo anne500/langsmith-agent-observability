@@ -1,6 +1,11 @@
 # 🔁 Bounded automatic retry
 
-**🟦 Implementation · 🟩 Offline checks · 🟨 Live retry traces pending**
+**🟩 Implemented · 🟩 Windows tests passed · 🟩 Live agent behavior verified**
+
+See the [live verification report](RETRY_LIVE_VERIFICATION_20261201.md):
+transient recovery in 2 attempts, exhaustion in 3, and successful next request.
+Both direct retry roots appeared in LangSmith; expanded attempt children and
+agent-mediated retry traces were not separately inspected.
 
 Extension 5 adds automatic retries inside a read-only synthetic CI lookup.
 This is authored beyond the tutorial baseline. Each invocation starts with a
@@ -28,8 +33,7 @@ flowchart TD
 | `persistent` | Three errors | `exhausted`, 3 attempts, `evidence: null` |
 
 The limit is per tool invocation. The agent prompt requests one invocation and
-instructs the model to stop on exhaustion. That model behavior still requires
-live verification. The code does not enforce a total retry budget across
+instructs the model to stop on exhaustion. That model behavior was observed in the supplied live runs. The code does not enforce a total retry budget across
 arbitrary repeated tool calls made by a model.
 
 ## 🧪 First verify the retry code directly
@@ -86,7 +90,8 @@ All six [offline checks passed](RETRY_OFFLINE_VERIFICATION.md). They cover
 tool invocation with real dependencies, recovery, exhaustion,
 wait scheduling, fresh counters, invalid input, unrelated errors, and original tool
 behavior. They do not establish live Ollama behavior or LangSmith cloud ingestion
-for the new extension. Historical ingestion was separately rechecked December 1.
+for the new extension. Subsequent Windows tests, direct-run cloud ingestion,
+and live model behavior are recorded in the [live report](RETRY_LIVE_VERIFICATION_20261201.md).
 
 [LangSmith custom instrumentation](https://docs.langchain.com/langsmith/annotate-code)
 documents the nested `traceable` instrumentation used for attempt visibility.
