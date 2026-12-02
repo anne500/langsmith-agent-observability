@@ -4,8 +4,10 @@
 
 See the [live verification report](RETRY_LIVE_VERIFICATION_20261201.md):
 transient recovery in 2 attempts, exhaustion in 3, and successful next request.
-Both direct retry roots appeared in LangSmith; expanded attempt children and
-agent-mediated retry traces were not separately inspected.
+Both direct retry roots appeared in LangSmith; expanded agent retry trees and
+outputs were subsequently inspected and screenshots preserved. The live report
+records validation of the completed raw export: four trace trees and 26 unique
+run records. The original ZIP is retained separately.
 
 Extension 5 adds automatic retries inside a read-only synthetic CI lookup.
 This is authored beyond the tutorial baseline. Each invocation starts with a

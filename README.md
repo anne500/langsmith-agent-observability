@@ -163,7 +163,8 @@ This review cross-checks the current code and repository records against the Lan
 
 **Code checks performed on December 1:** Python compilation passed. Isolated checks with dependency stubs and a simulated model verified the six-word result, both CI lookup conditions, the controlled exception followed by a successful next request, and trace configuration. These checks do not verify the installed LangChain integration, live model behavior, or cloud ingestion.
 
-**Evidence limits:** The repository retains written outcomes and aggregate latency medians, but no raw trace exports or screenshot files. Earlier screenshots and terminal output are the historical observation source; cloud availability was not rechecked. The walkthrough used 14-day Base retention, so continued availability of those November traces cannot be assumed. The six latency traces include setup runs and are descriptive, not a controlled benchmark. The CI comparison has one run per condition and does not establish general reliability. No additional model runs are required to describe these already observed results accurately. A subsequent [live recheck](docs/LIVE_RECHECK_20261201.md) confirmed new cloud traces; automatic retry is tracked separately below.
+**Evidence limits:** The repository retains written outcomes and aggregate latency medians, but at that historical review retained no raw trace exports or screenshot files;
+new retry screenshots are now preserved in the linked live report. Earlier screenshots and terminal output are the historical observation source; cloud availability was not rechecked. The walkthrough used 14-day Base retention, so continued availability of those November traces cannot be assumed. The six latency traces include setup runs and are descriptive, not a controlled benchmark. The CI comparison has one run per condition and does not establish general reliability. No additional model runs are required to describe these already observed results accurately. A subsequent [live recheck](docs/LIVE_RECHECK_20261201.md) confirmed new cloud traces; automatic retry is tracked separately below.
 
 <a id="latency-results"></a>
 
@@ -218,5 +219,7 @@ It does not repair a build, renew a certificate, or retry every agent operation.
 **December 1 checkpoint complete:** six behavioral tests passed on Windows and
 Linux. The live agent recovered in 2 attempts, stopped after 3 failures with
 insufficient evidence, and answered the next request. Both direct retry roots
-appeared in LangSmith. Expanded attempt children and new agent retry traces
-were not separately inspected. [Observed results and final-report wording](docs/RETRY_LIVE_VERIFICATION_20261201.md).
+appeared in LangSmith. Expanded agent retry trees and outputs were subsequently inspected and
+[screenshots preserved](docs/RETRY_LIVE_VERIFICATION_20261201.md). Raw export was
+validated: four trace trees, 26 unique run records, and matching checksums.
+The original ZIP is retained separately; the report records validation results. [Observed results and final-report wording](docs/RETRY_LIVE_VERIFICATION_20261201.md).

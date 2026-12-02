@@ -16,8 +16,13 @@
 
 - Scoped retry checkpoint complete; no further model runs needed for it.
 - Use the final-report wording in `docs/RETRY_LIVE_VERIFICATION_20261201.md`.
-- Expanded cloud attempt children and agent retry traces were not separately
-  inspected; retain that distinction in future claims.
+- 2026-12-01: Both expanded agent retry trees inspected; original screenshots
+  preserved under `docs/evidence/20261201/`. Raw export helper and 2 exporter tests
+  added (8 offline tests pass in total).
+- Raw export completed and validated: 4 trace trees, 26 unique run records,
+  4 matching checksums, expected attempt sequences and consistent parent links.
+  Original ZIP retained separately; not authorized for GitHub publication.
+- No remaining experiments or exports for this checkpoint.
 
 ## NEVER REDO
 
