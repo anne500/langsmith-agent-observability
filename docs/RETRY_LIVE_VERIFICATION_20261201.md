@@ -114,6 +114,24 @@ The same CLI process then answered a subsequent request successfully. Six
 behavioral tests passed on Windows and Linux, and LangSmith displayed both
 direct retry runs. Results are limited to the tested synthetic conditions.
 
+### 📁 Evidence availability for the Final Report
+
+> The original LangSmith export was retained privately as research evidence.
+> It contains four trace trees and 26 unique run records. Validation confirmed
+> all four manifest checksums, consistent parent-child links, and the expected
+> retry outcomes. The public repository contains screenshots, verification
+> documentation, the export script, and the archive checksum. The raw ZIP was
+> not published because it contains local paths and trace metadata. It can be
+> supplied to the advisor or authorized reviewers when needed, subject to
+> review before sharing. Its absence from GitHub is an evidence-access decision,
+> not an unfinished experiment.
+
+Decision recorded December 1, 2026 (Pacific time). Retain the original archive
+unchanged. If public raw evidence is later required, prepare a separate sanitized
+copy with a redaction record and its own checksum; do not overwrite the original.
+Public readers currently cannot inspect the raw records from GitHub alone.
+Do not describe the original raw export as publicly available.
+
 No additional model runs are required for this functional checkpoint.
 
 ## 📦 Reproduce the completed raw export
